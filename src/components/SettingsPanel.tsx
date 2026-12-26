@@ -1,11 +1,23 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { Label } from './ui/label';
-import { Input } from './ui/input';
-import { Switch } from './ui/switch';
-import { Button } from './ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { Separator } from './ui/separator';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "./ui/card";
+import { Label } from "./ui/label";
+import { Input } from "./ui/input";
+import { Switch } from "./ui/switch";
+import { Button } from "./ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
+import { Separator } from "./ui/separator";
 
 export function SettingsPanel() {
   return (
@@ -21,7 +33,9 @@ export function SettingsPanel() {
         <Card>
           <CardHeader>
             <CardTitle>General Settings</CardTitle>
-            <CardDescription>Configure your workspace preferences</CardDescription>
+            <CardDescription>
+              Configure your workspace preferences
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
@@ -35,10 +49,14 @@ export function SettingsPanel() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="us-east-1">US East (N. Virginia)</SelectItem>
+                  <SelectItem value="us-east-1">
+                    US East (N. Virginia)
+                  </SelectItem>
                   <SelectItem value="us-west-2">US West (Oregon)</SelectItem>
                   <SelectItem value="eu-west-1">EU West (Ireland)</SelectItem>
-                  <SelectItem value="ap-southeast-1">Asia Pacific (Singapore)</SelectItem>
+                  <SelectItem value="ap-southeast-1">
+                    Asia Pacific (Singapore)
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -60,7 +78,9 @@ export function SettingsPanel() {
         <Card>
           <CardHeader>
             <CardTitle>Cloud Configuration</CardTitle>
-            <CardDescription>Manage your cloud provider settings</CardDescription>
+            <CardDescription>
+              Manage your cloud provider settings
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
@@ -78,14 +98,24 @@ export function SettingsPanel() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="api-key">API Key</Label>
-              <Input id="api-key" type="password" placeholder="••••••••••••••••" />
+              <Input
+                id="api-key"
+                type="password"
+                placeholder="••••••••••••••••"
+              />
             </div>
             <div className="space-y-2">
               <Label htmlFor="secret">Secret Key</Label>
-              <Input id="secret" type="password" placeholder="••••••••••••••••" />
+              <Input
+                id="secret"
+                type="password"
+                placeholder="••••••••••••••••"
+              />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="cloud-agents-repo">Cloud Agents GitHub Repo</Label>
+              <Label htmlFor="cloud-agents-repo">
+                Cloud Agents GitHub Repo
+              </Label>
               <Input
                 id="cloud-agents-repo"
                 defaultValue="dsactivi-2/Optimizecodecloudagents"
@@ -101,7 +131,9 @@ export function SettingsPanel() {
         <Card>
           <CardHeader>
             <CardTitle>Security Settings</CardTitle>
-            <CardDescription>Configure security and access controls</CardDescription>
+            <CardDescription>
+              Configure security and access controls
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
@@ -141,7 +173,9 @@ export function SettingsPanel() {
         <Card>
           <CardHeader>
             <CardTitle>Notification Preferences</CardTitle>
-            <CardDescription>Choose what updates you want to receive</CardDescription>
+            <CardDescription>
+              Choose what updates you want to receive
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">

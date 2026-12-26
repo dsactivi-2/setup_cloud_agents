@@ -25,7 +25,11 @@ const SubmitWorkSchema = z.object({
   claims: z.array(z.string()).optional().default([]),
 });
 
-export function createTaskRouter(db: Database, queue: QueueAdapter, gate: EnforcementGate): Router {
+export function createTaskRouter(
+  db: Database,
+  queue: QueueAdapter,
+  gate: EnforcementGate,
+): Router {
   const router = Router();
 
   // Create task
@@ -51,18 +55,27 @@ export function createTaskRouter(db: Database, queue: QueueAdapter, gate: Enforc
 
       // ENFORCEMENT GATE: Evaluate task content before queuing
       const content = `${parsed.data.title} ${parsed.data.description ?? ""}`;
-      const gateDecision = gate.evaluate(task.id, content, parsed.data.artefacts);
+      const gateDecision = gate.evaluate(
+        task.id,
+        content,
+        parsed.data.artefacts,
+      );
 
       if (gateDecision.status === "BLOCKED") {
         // Task is BLOCKED - do NOT queue, require human approval
-        db.updateTask(task.id, { status: "stopped", stop_score: gateDecision.stopScore });
+        db.updateTask(task.id, {
+          status: "stopped",
+          stop_score: gateDecision.stopScore,
+        });
 
         return res.status(202).json({
           id: task.id,
           status: "BLOCKED",
           stop_score: gateDecision.stopScore,
           reasons: gateDecision.reasons,
-          message: "⚠️ STOP_REQUIRED: Task blocked. Human approval needed at /api/enforcement/approve/" + task.id,
+          message:
+            "⚠️ STOP_REQUIRED: Task blocked. Human approval needed at /api/enforcement/approve/" +
+            task.id,
           approval_url: `/api/enforcement/approve/${task.id}`,
         });
       }
@@ -101,24 +114,35 @@ export function createTaskRouter(db: Database, queue: QueueAdapter, gate: Enforc
       }
 
       // ENFORCEMENT GATE: Evaluate submitted work
-      const gateDecision = gate.evaluate(task.id, parsed.data.content, parsed.data.artefacts);
+      const gateDecision = gate.evaluate(
+        task.id,
+        parsed.data.content,
+        parsed.data.artefacts,
+      );
 
       if (gateDecision.status === "BLOCKED") {
         // Work is BLOCKED - cannot complete task
-        db.updateTask(task.id, { status: "stopped", stop_score: gateDecision.stopScore });
+        db.updateTask(task.id, {
+          status: "stopped",
+          stop_score: gateDecision.stopScore,
+        });
 
         return res.status(202).json({
           id: task.id,
           status: "BLOCKED",
           stop_score: gateDecision.stopScore,
           reasons: gateDecision.reasons,
-          message: "⚠️ STOP_REQUIRED: Submission blocked. Human approval needed.",
+          message:
+            "⚠️ STOP_REQUIRED: Submission blocked. Human approval needed.",
           approval_url: `/api/enforcement/approve/${task.id}`,
         });
       }
 
       // Work passed gate - mark as completed
-      db.updateTask(task.id, { status: "completed", stop_score: gateDecision.stopScore });
+      db.updateTask(task.id, {
+        status: "completed",
+        stop_score: gateDecision.stopScore,
+      });
 
       res.json({
         id: task.id,
@@ -162,7 +186,9 @@ export function createTaskRouter(db: Database, queue: QueueAdapter, gate: Enforc
         enforcement: {
           blocked: isBlocked,
           pending_approval: pending ?? null,
-          approval_url: isBlocked ? `/api/enforcement/approve/${task.id}` : null,
+          approval_url: isBlocked
+            ? `/api/enforcement/approve/${task.id}`
+            : null,
         },
       });
     } catch (error) {
