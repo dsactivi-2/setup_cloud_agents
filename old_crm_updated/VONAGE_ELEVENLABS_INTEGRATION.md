@@ -19,6 +19,7 @@ Inbound Call (PSTN)
 ```
 
 **Wichtigste Bausteine:**
+
 - Vonage: Telefonnummer + Voice Application + Webhooks
 - Dein Server: Webhook-Endpunkte (Answer/Event), Session-State, Audio-Brücke
 - ElevenLabs: Agent/Voice Konfiguration, ggf. Streaming/TTS
@@ -60,11 +61,14 @@ PUBLIC_BASE_URL="https://your-domain.example"
 ## Vonage: Voice Application & Webhooks
 
 In Vonage legst du eine **Voice Application** an und setzt:
+
 - **Answer URL**: `PUBLIC_BASE_URL + /webhooks/vonage/answer`
 - **Event URL**: `PUBLIC_BASE_URL + /webhooks/vonage/event`
 
 ### Answer Webhook (NCCO)
+
 Beim „Answer“ erwartest du ein NCCO, das z. B.:
+
 - eine Begrüßung abspielt oder
 - direkt einen **Stream**/„connect“ zu deinem Audio/WS-Endpoint herstellt (je nach Vonage Feature/Plan).
 
@@ -86,15 +90,18 @@ Beispiel (konzeptionell):
 ## ElevenLabs: Agent vs. klassische TTS
 
 ### Option A: ElevenLabs Agent (Dialog-Engine)
+
 **Pros:** Dialoglogik + Stil im Prompt, weniger eigener State.  
 **Cons:** Integration hängt vom Agent-Interface (Audio/Text/Streaming) ab.
 
 Empfehlung:
+
 - Lege den Agenten „Solar-Beraterin Sarah“ in ElevenLabs an
 - Nutze den Prompt aus `old_crm_updated/ELEVENLABS_TELESALES_AGENT_PROMPT.md`
 - Lies Antworten als Audio aus und spiele sie im Call ab
 
 ### Option B: Eigene Dialoglogik + ElevenLabs TTS
+
 **Pros:** Volle Kontrolle über Gesprächslogik/Policies.  
 **Cons:** Mehr Engineering: STT, Turn-Taking, State, Rate Limiting.
 
@@ -103,11 +110,13 @@ Empfehlung:
 ## Turn-Taking (wer spricht wann?)
 
 Damit Telefonate natürlich wirken, brauchst du eine klare Turn-Logik:
+
 - **Listening Mode:** Nutzer spricht → STT transkribiert
 - **Thinking Mode:** Prompt/Policy → Antwort generieren
 - **Speaking Mode:** ElevenLabs TTS/Agent → Audio abspielen
 
 **Praktische Regeln:**
+
 - Warte nach Nutzer-Satzende ~600–900ms, bevor du antwortest (dein „Response Delay“).
 - Kürze Antworten (1–2 Sätze), stelle 1 Frage pro Turn.
 - Bei Overlap (Nutzer spricht während Sarah spricht): Audio stoppen und zurück in Listening.
@@ -117,14 +126,18 @@ Damit Telefonate natürlich wirken, brauchst du eine klare Turn-Logik:
 ## Webhook-Endpunkte (Server)
 
 Du brauchst typischerweise:
+
 - `POST /webhooks/vonage/answer` → liefert NCCO zurück
 - `POST /webhooks/vonage/event` → Call-Events (answered, completed, dtmf, etc.)
 
 Optional (wenn Streaming genutzt wird):
+
 - `GET /webhooks/vonage/stream` oder `WS /webhooks/vonage/ws` → Audio rein/raus
 
 ### Session-State
+
 Pro Call speicherst du minimal:
+
 - `callId`
 - `conversationId` (falls ElevenLabs Agent Sessions nutzt)
 - zuletzt erkannte Nutzer-Intention/Phase (1–6)
@@ -153,10 +166,9 @@ Pro Call speicherst du minimal:
 
 ## Minimaler Integrationsablauf (konzeptionell)
 
-1. Call kommt rein → Vonage ruft `answer` auf  
-2. Dein Server antwortet mit NCCO (z. B. kurzer „talk“ oder Stream connect)  
-3. Nutzer spricht → STT (dein Service oder Provider)  
-4. Text → ElevenLabs Agent (oder LLM + TTS)  
-5. Audio → im Call abspielen  
+1. Call kommt rein → Vonage ruft `answer` auf
+2. Dein Server antwortet mit NCCO (z. B. kurzer „talk“ oder Stream connect)
+3. Nutzer spricht → STT (dein Service oder Provider)
+4. Text → ElevenLabs Agent (oder LLM + TTS)
+5. Audio → im Call abspielen
 6. Wiederholen, bis Termin vereinbart oder Nutzer stoppt
-
